@@ -51,6 +51,8 @@ dependencies {
     implementation("com.google.firebase:firebase-auth-ktx:23.2.1")
     // Navegación
     implementation ("androidx.navigation:navigation-compose:2.10.2")
+    // Firestore
+    implementation("com.google.firebase:firebase-firestore:27.2.0")
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

@@ -19,7 +19,9 @@ fun AppNavigation(){
                 // si hubieses mas pantallas
                 // otraPantallaFunciones = {navController.navigate(AppScreens.otraPantalla.route)}
             ) }
-        // Forma antigua
-        composable(route = AppScreens.MenuScreen.route){ MenuScreen(navController = navController) }
+        composable(route = AppScreens.MenuScreen.route){
+            MenuScreen(
+                onBackButton = {navController.navigate(AppScreens.LoginScreen.route)})
+        }
     }
 }

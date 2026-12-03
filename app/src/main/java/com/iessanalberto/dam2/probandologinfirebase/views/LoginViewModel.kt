@@ -22,7 +22,7 @@ class LoginViewModel: ViewModel() {
     val loginState: StateFlow<LoginState> =_loginState.asStateFlow()
 
     // Para el firebase (implementar el auth en el module)
-    private lateinit var auth: FirebaseAuth // La inicializo tarde
+    private lateinit var auth: FirebaseAuth // Lateinit: le das un valor pero luego se inicializa
     init {
         auth = Firebase.auth
     }
@@ -46,7 +46,7 @@ class LoginViewModel: ViewModel() {
         _loginState.update { it.copy(isLoading = true) }
         // crea una co-rutina dentro del viewmodel - resiste cambios de estado (abrimos un hilo)
         viewModelScope.launch {
-            val currenState = _loginState.value // Foto del estado
+            val currenState = _loginState.value // Crea una foto del estado para poder usar sus valores.
             Firebase.auth.signInWithEmailAndPassword(
                 currenState.usuario, currenState.password)
                 .addOnCompleteListener { task ->
@@ -67,11 +67,11 @@ class LoginViewModel: ViewModel() {
         }
     }
 
-    // Otro ejemplo, mucho mejor
+    // Otro ejemplo, mucho mejor TODO USAR ESTE
     fun otraConexion() {
-        _loginState.update { it.copy(isLoading = true) }
+        _loginState.update { it.copy(isLoading = true) } // Empezamos diciendo que está cargando (CircularProgress)
         viewModelScope.launch {
-            val currenState = _loginState.value
+            val currenState = _loginState.value // Crea una foto del estado para poder usar sus valores.
             try {
                 auth.signInWithEmailAndPassword(currenState.usuario,currenState.password)
                     .await()
@@ -100,6 +100,11 @@ class LoginViewModel: ViewModel() {
                 ) }
             }
         }
+    }
+
+    fun resetPassword(){
+        auth.sendPasswordResetEmail(_loginState.value.usuario)
+
     }
 
     /**

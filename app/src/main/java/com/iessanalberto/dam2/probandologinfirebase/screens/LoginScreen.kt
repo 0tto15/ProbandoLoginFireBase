@@ -30,8 +30,8 @@ import com.iessanalberto.dam2.probandologinfirebase.views.LoginViewModel
  */
 @Composable
 fun LoginScreen(onLoginSuccess: () -> Unit) {
-    Scaffold() {innerpadding ->
-        LoginBodyContent(modifier = Modifier.padding(paddingValues = innerpadding),
+    Scaffold() {innerPadding ->
+        LoginBodyContent(modifier = Modifier.padding(paddingValues = innerPadding),
             onLoginSucces = onLoginSuccess, // Pasamos la funcion para que el de abajo la pueda llamar
             )
     }
@@ -46,6 +46,7 @@ fun LoginBodyContent(modifier: Modifier, onLoginSucces: () -> Unit
     val loginViewModel: LoginViewModel = viewModel()
     val loginState by loginViewModel.loginState.collectAsState()
     // la primera vez que entra a la ventana se ejecuta, se vuelve a ejecutar cuando isLogged cambie
+    // Forzar redibujado.
     LaunchedEffect(loginState.isLogged) {
         if (loginState.isLogged) {
             onLoginSucces()
@@ -72,7 +73,7 @@ fun LoginBodyContent(modifier: Modifier, onLoginSucces: () -> Unit
             Button(
                 enabled = loginState.usuario.isNotBlank() && loginState.password.isNotBlank(), // el boton se habilita solo si tiene campos
                 onClick = {
-                loginViewModel.conectar() // aqui es donde cambiamos la conexion
+                loginViewModel.otraConexion() // aqui es donde cambiamos la conexion
             }) {
                 Text(text = "Conectar")
             }
