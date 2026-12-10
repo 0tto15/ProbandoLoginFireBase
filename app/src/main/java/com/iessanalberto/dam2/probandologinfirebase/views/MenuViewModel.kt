@@ -1,5 +1,6 @@
 package com.iessanalberto.dam2.probandologinfirebase.views
 
+import android.app.Person
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.firebase.Firebase
@@ -67,9 +68,26 @@ class MenuViewModel: ViewModel() {
                 apellidos = persona.apellidos
             ) }
 
+        }
+    }
 
+    // Forma de agregar
+    fun insertar() {
+        _menuState.update { it.copy(isLoading = true) }
+
+        viewModelScope.launch {
+
+            try {
+                val persona = Persona(nombre = "Julian", apellidos = "Gutierrez")
+                db.collection("profesores").add(persona).await()
+                _menuState.update { it.copy(isLoading = false) }
+            } catch( exception: Exception ) {
+                _menuState.update { it.copy(errorMessage = "Algo fue mal ${exception.message}",
+                    isLoading = false) }
+            }
 
 
         }
+
     }
 }

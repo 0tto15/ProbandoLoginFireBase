@@ -29,7 +29,6 @@ fun MenuScreen( onBackButton: () -> Unit ){
             onBackButton = onBackButton, // Pasamos la funcion para que el de abajo la pueda llamar
         )
     }
-
 }
 
 @Composable
@@ -49,11 +48,20 @@ fun MenuScreenBodyContent(modifier: Modifier, onBackButton: () -> Unit) {
         )
         Spacer(modifier = Modifier.height(30.dp))
 
+        // Boton buscar
         if (menuState.isLoading){
             CircularProgressIndicator(modifier = Modifier.size(200.dp))
         } else {
             Button(onClick = {menuViewModel.buscar()}) {
                 Text(text = "Buscar")
+            }
+        }
+        // Boton insertar
+        if (menuState.isLoading){
+            CircularProgressIndicator(modifier = Modifier.size(200.dp))
+        } else {
+            Button(onClick = {menuViewModel.insertar()}) {
+                Text(text = "Insertar")
             }
         }
 
